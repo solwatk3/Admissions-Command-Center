@@ -38,6 +38,30 @@ function coordAutoParse() {
 }
 
 // =============================================
+// TOGGLE EXTRA CONTACTS
+// Shows or hides the overflow contacts on the
+// school detail page when there are more than 2.
+// schoolId - the school's unique ID
+// hiddenCount - how many contacts are hidden
+// =============================================
+function toggleExtraContacts(schoolId, hiddenCount) {
+  var el  = document.getElementById('extra-contacts-' + schoolId);
+  var btn = document.getElementById('extra-contacts-btn-' + schoolId);
+  if (!el || !btn) return;
+
+  var isExpanded = el.style.display !== 'none';
+  if (isExpanded) {
+    // Collapse - hide the extra contacts and restore the "+ X more" label
+    el.style.display = 'none';
+    btn.textContent  = '+ ' + hiddenCount + ' more contact' + (hiddenCount > 1 ? 's' : '');
+  } else {
+    // Expand - show the extra contacts and switch label to "Show less"
+    el.style.display = 'block';
+    btn.textContent  = 'Show less';
+  }
+}
+
+// =============================================
 // DATA HELPERS
 // =============================================
 function getCounties() {
@@ -647,8 +671,9 @@ function renderSchoolDetail(schoolId) {
                   <span class="detail-value" style="color:var(--text-muted);">Not on file</span>
                 </div>`;
             }
-            return contacts.map(function(c, i) {
-              // Build one clickable email row per address in c.emails
+
+            // Helper: builds the HTML for one contact block
+            function buildContactBlock(c, i) {
               const emailsHtml = (Array.isArray(c.emails) ? c.emails : []).map(function(em) {
                 return `<div class="detail-contact-row">
                   <span class="copy-value" data-copy="${escapeHtml(em)}" onclick="copyToClipboard(this.dataset.copy, this)" title="Click to copy">
@@ -664,14 +689,45 @@ function renderSchoolDetail(schoolId) {
               return `
                 <div class="detail-contact-block${i > 0 ? ' detail-contact-block-sep' : ''}">
                   <div class="detail-contact-title">${c.title ? escapeHtml(c.title) : 'Contact ' + (i + 1)}</div>
-                  ${c.name        ? `<div class="detail-contact-row">&#128100; ${escapeHtml(c.name)}</div>` : ''}
+                  ${c.name  ? `<div class="detail-contact-row">&#128100; ${escapeHtml(c.name)}</div>` : ''}
                   ${emailsHtml}
-                  ${c.phone       ? `<div class="detail-contact-row">
+                  ${c.phone ? `<div class="detail-contact-row">
                     <span class="copy-value" data-copy="${escapeHtml(c.phone)}" onclick="copyToClipboard(this.dataset.copy, this)" title="Click to copy">
                       &#128222; ${phoneDisplay}
                     </span></div>` : ''}
                 </div>`;
+            }
+
+            // Always show the first 2 contacts
+            const SHOW_INITIAL = 2;
+            const visible = contacts.slice(0, SHOW_INITIAL);
+            const hidden  = contacts.slice(SHOW_INITIAL);
+
+            let html = visible.map(function(c, i) {
+              return buildContactBlock(c, i);
             }).join('');
+
+            // If there are more than 2, add a hidden section + toggle button
+            if (hidden.length > 0) {
+              const extraId  = 'extra-contacts-' + escapeHtml(school.id);
+              const btnId    = 'extra-contacts-btn-' + escapeHtml(school.id);
+              const hiddenHtml = hidden.map(function(c, i) {
+                // Index offset so separator styling continues from where visible left off
+                return buildContactBlock(c, SHOW_INITIAL + i);
+              }).join('');
+
+              html += `
+                <div id="${extraId}" style="display:none;">${hiddenHtml}</div>
+                <button
+                  id="${btnId}"
+                  class="btn btn-ghost btn-sm"
+                  style="margin-top:0.5rem;"
+                  onclick="toggleExtraContacts('${escapeHtml(school.id)}', ${hidden.length})">
+                  + ${hidden.length} more contact${hidden.length > 1 ? 's' : ''}
+                </button>`;
+            }
+
+            return html;
           })()}
           ${school.notes ? `
           <div class="detail-field detail-field-notes">
