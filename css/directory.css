@@ -440,7 +440,7 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: none;
   border: none;
   border-bottom: 1px solid var(--border);
@@ -454,6 +454,12 @@
   background: rgba(155, 48, 255, 0.06);
 }
 
+/* Override the fixed 130px width so label sits tight next to the count */
+.contacts-toggle-btn .detail-label {
+  width: auto;
+  flex-shrink: 0;
+}
+
 /* Contact count badge - e.g. "(3)" */
 .contacts-count {
   font-size: 0.82rem;
@@ -461,7 +467,7 @@
   font-weight: 600;
 }
 
-/* Chevron arrow - flips between down (collapsed) and up (expanded) */
+/* Chevron arrow - pushed to the far right */
 .contacts-chevron {
   margin-left: auto;
   font-size: 0.75rem;
