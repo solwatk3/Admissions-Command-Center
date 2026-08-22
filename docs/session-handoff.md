@@ -1,6 +1,6 @@
 # ACC Session Handoff
 **Date:** 2026-08-22
-**Status:** Contacts collapsible toggle built and pushed. Ready for next session.
+**Status:** Contacts display polished and pushed. Ready for next session.
 
 ---
 
@@ -14,18 +14,24 @@ Ran automated browser tests on all four Aug 12 features:
 - Refresh persistence - PASS
 - Boss Report (all presets, real data, no console errors) - PASS
 
-### 2. Contacts Collapsible Toggle on School Detail Page
-Contacts section is now collapsed by default behind a clickable header.
+### 2. Contacts Display on School Detail Page
+Replaced the old "show all contacts" and the later "collapsible toggle" approach with the final design:
 
-**Before:** All contacts were always visible on the school detail page, taking up space.
+**Behavior:**
+- First 2 contacts always visible - no click needed
+- If a school has more than 2 contacts, a plain "+ N more contacts" text link appears below
+- Clicking the link reveals the remaining contacts (reuses existing `toggleExtraContacts` function)
+- Schools with 1 or 2 contacts show them directly with no button at all
 
-**After:** A "Contacts (N) ▼" header row is shown instead. Click to expand all contacts, click again to collapse. Always starts collapsed when a school is opened.
+**Map panel fix:**
+- Map panel no longer stretches vertically when the school info card grows
+- Fixed by adding `display: flex; align-items: flex-start` to `.school-detail-outer` and `align-self: flex-start` to `.school-detail-map-wrap` in `directory.css`
 
 **Files changed:**
 | File | What changed |
 |---|---|
-| `js/directory.js` | Added `toggleContactsSection(schoolId)` function. Replaced old contacts rendering block (which showed first 2 + overflow toggle) with a single collapsible wrapper. Old `toggleExtraContacts` kept but no longer used in UI. |
-| `css/directory.css` | Added `.contacts-toggle-field`, `.contacts-toggle-btn`, `.contacts-count`, `.contacts-chevron` styles. |
+| `js/directory.js` | Removed outer collapsible toggle. Renders first 2 contacts directly, overflow contacts hidden behind a plain text-link button. |
+| `css/directory.css` | Added `.school-detail-outer` and `.school-detail-map-wrap` CSS so the two columns are independent and the map does not stretch. |
 
 ---
 

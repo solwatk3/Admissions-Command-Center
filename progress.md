@@ -43,6 +43,7 @@
 - [x] End-to-end test: tentative toggle, edit modal, quick confirm, refresh persistence - all pass (2026-08-22)
 - [x] Boss Report tested: all presets correct, real data populates, no console errors (2026-08-22)
 - [x] Contacts collapsible toggle on school detail page - "Contacts (N) ▼" header, always collapsed on open (2026-08-22)
+- [x] Contacts display fix - first 2 contacts always visible, "+ N more contacts" text link for extras, map panel no longer stretches when contacts expand (2026-08-22)
 
 ---
 
