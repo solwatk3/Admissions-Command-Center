@@ -427,6 +427,48 @@
 }
 
 /* =============================================
+   CONTACTS COLLAPSIBLE TOGGLE
+   Clickable header row that shows/hides all contacts.
+   Always starts collapsed when a school detail opens.
+============================================== */
+.contacts-toggle-field {
+  padding: 0;
+  border-bottom: none;
+}
+
+.contacts-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+}
+
+.contacts-toggle-btn:hover {
+  background: rgba(155, 48, 255, 0.06);
+}
+
+/* Contact count badge - e.g. "(3)" */
+.contacts-count {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Chevron arrow - flips between down (collapsed) and up (expanded) */
+.contacts-chevron {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* =============================================
    MULTIPLE CONTACTS - DETAIL VIEW
    Each contact renders as its own block inside .detail-fields
 ============================================== */

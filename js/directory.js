@@ -38,11 +38,8 @@ function coordAutoParse() {
 }
 
 // =============================================
-// TOGGLE EXTRA CONTACTS
-// Shows or hides the overflow contacts on the
-// school detail page when there are more than 2.
-// schoolId - the school's unique ID
-// hiddenCount - how many contacts are hidden
+// TOGGLE EXTRA CONTACTS (legacy - kept in case
+// referenced elsewhere, no longer used in UI)
 // =============================================
 function toggleExtraContacts(schoolId, hiddenCount) {
   var el  = document.getElementById('extra-contacts-' + schoolId);
@@ -51,14 +48,28 @@ function toggleExtraContacts(schoolId, hiddenCount) {
 
   var isExpanded = el.style.display !== 'none';
   if (isExpanded) {
-    // Collapse - hide the extra contacts and restore the "+ X more" label
     el.style.display = 'none';
     btn.textContent  = '+ ' + hiddenCount + ' more contact' + (hiddenCount > 1 ? 's' : '');
   } else {
-    // Expand - show the extra contacts and switch label to "Show less"
     el.style.display = 'block';
     btn.textContent  = 'Show less';
   }
+}
+
+// =============================================
+// TOGGLE CONTACTS SECTION
+// Shows or hides the entire contacts block on
+// the school detail page. Always starts collapsed.
+// schoolId - the school's unique ID
+// =============================================
+function toggleContactsSection(schoolId) {
+  var body    = document.getElementById('contacts-body-' + schoolId);
+  var chevron = document.getElementById('contacts-chevron-' + schoolId);
+  if (!body || !chevron) return;
+
+  var isOpen = body.style.display !== 'none';
+  body.style.display  = isOpen ? 'none' : 'block';
+  chevron.textContent = isOpen ? '▼' : '▲';
 }
 
 // =============================================
@@ -664,6 +675,8 @@ function renderSchoolDetail(schoolId) {
           </div>
           ${(function() {
             const contacts = getSchoolContacts(school);
+
+            // No contacts - show plain "Not on file" row
             if (contacts.length === 0) {
               return `
                 <div class="detail-field">
@@ -698,36 +711,26 @@ function renderSchoolDetail(schoolId) {
                 </div>`;
             }
 
-            // Always show the first 2 contacts
-            const SHOW_INITIAL = 2;
-            const visible = contacts.slice(0, SHOW_INITIAL);
-            const hidden  = contacts.slice(SHOW_INITIAL);
-
-            let html = visible.map(function(c, i) {
+            // All contacts go into a hidden body - always collapsed on open
+            const allContactsHtml = contacts.map(function(c, i) {
               return buildContactBlock(c, i);
             }).join('');
 
-            // If there are more than 2, add a hidden section + toggle button
-            if (hidden.length > 0) {
-              const extraId  = 'extra-contacts-' + escapeHtml(school.id);
-              const btnId    = 'extra-contacts-btn-' + escapeHtml(school.id);
-              const hiddenHtml = hidden.map(function(c, i) {
-                // Index offset so separator styling continues from where visible left off
-                return buildContactBlock(c, SHOW_INITIAL + i);
-              }).join('');
+            const safeId = escapeHtml(school.id);
 
-              html += `
-                <div id="${extraId}" style="display:none;">${hiddenHtml}</div>
+            return `
+              <div class="detail-field contacts-toggle-field">
                 <button
-                  id="${btnId}"
-                  class="btn btn-ghost btn-sm"
-                  style="margin-top:0.5rem;"
-                  onclick="toggleExtraContacts('${escapeHtml(school.id)}', ${hidden.length})">
-                  + ${hidden.length} more contact${hidden.length > 1 ? 's' : ''}
-                </button>`;
-            }
-
-            return html;
+                  class="contacts-toggle-btn"
+                  onclick="toggleContactsSection('${safeId}')">
+                  <span class="detail-label">Contacts</span>
+                  <span class="contacts-count">(${contacts.length})</span>
+                  <span id="contacts-chevron-${safeId}" class="contacts-chevron">&#9660;</span>
+                </button>
+              </div>
+              <div id="contacts-body-${safeId}" style="display:none;">
+                ${allContactsHtml}
+              </div>`;
           })()}
           ${school.notes ? `
           <div class="detail-field detail-field-notes">
