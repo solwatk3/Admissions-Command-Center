@@ -36,6 +36,13 @@
 - [x] Tentative Events - create unconfirmed events with host school + attending schools, confirm to convert to real event, amber color scheme (2026-08-10)
 - [x] Tentative Events visible on school detail page with Hosting/Attending role badges (2026-08-10)
 - [x] acc_tentative_events added to tap-to-restore backup export (2026-08-10)
+- [x] Tentative toggle on Schedule Visit modal - Confirmed/Tentative pill, dashed border + badge on card (2026-08-12)
+- [x] Planned visit cards clickable - edit modal pre-filled with all fields and tentative toggle (2026-08-12)
+- [x] Quick confirm button (green checkmark) on tentative planned visit cards (2026-08-12)
+- [x] School detail page survives refresh - saves and restores acc_last_school_id (2026-08-12)
+- [x] End-to-end test: tentative toggle, edit modal, quick confirm, refresh persistence - all pass (2026-08-22)
+- [x] Boss Report tested: all presets correct, real data populates, no console errors (2026-08-22)
+- [x] Contacts collapsible toggle on school detail page - "Contacts (N) ▼" header, always collapsed on open (2026-08-22)
 
 ---
 
@@ -47,9 +54,8 @@
 
 ## Up Next
 
-- [ ] Test Tentative Events end-to-end - create one, confirm it, verify it appears on school detail page and events page correctly
-- [ ] Test Visit Report with real data - try each preset and a custom date range, verify school names and counts are correct
-- [ ] Test tap-to-restore on Device B now that planned visits and tentative events are in the export
+- [ ] Test map print - all 7 options with real data, tight TN crop, no controls visible (requires manual testing - print dialog blocks automation)
+- [ ] Test tap-to-restore on Device B
 
 ---
 
