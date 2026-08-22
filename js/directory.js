@@ -637,6 +637,11 @@ function renderSchoolDetail(schoolId) {
             </div>
             <h2 class="school-detail-name">${escapeHtml(school.name)}</h2>
             <p class="school-detail-county">${county ? escapeHtml(county.name) + ' County' : ''}</p>
+            ${school.code ? `
+            <span class="school-code-chip copy-value"
+              data-copy="${escapeHtml(school.code)}"
+              onclick="copyToClipboard(this.dataset.copy, this)"
+              title="Click to copy school code"># ${escapeHtml(school.code)}</span>` : ''}
           </div>
           <div class="school-detail-actions">
             <button class="btn btn-ghost" onclick="openEditSchool('${school.id}')">&#9998; Edit School</button>
@@ -1131,6 +1136,10 @@ function openAddSchool(countyId) {
       <label>School Name <span class="required">*</span></label>
       <input type="text" id="f-name" placeholder="e.g. Oak Ridge High School" />
     </div>
+    <div class="form-group">
+      <label>School Code <span class="form-optional">(optional)</span></label>
+      <input type="text" id="f-code" placeholder="e.g. ORHS, CBHS" />
+    </div>
     ${countyField}
     <div class="form-group">
       <label>Street Address</label>
@@ -1206,6 +1215,7 @@ function openAddSchool(countyId) {
       id:                makeId(),
       countyId:          selectedCountyId,
       name:              name,
+      code:              document.getElementById('f-code').value.trim(),
       address:           buildAddress(
                            document.getElementById('f-street').value.trim(),
                            document.getElementById('f-city').value.trim(),
@@ -1252,6 +1262,10 @@ function openEditSchool(schoolId) {
     <div class="form-group">
       <label>School Name <span class="required">*</span></label>
       <input type="text" id="f-name" value="${escapeHtml(school.name)}" />
+    </div>
+    <div class="form-group">
+      <label>School Code <span class="form-optional">(optional)</span></label>
+      <input type="text" id="f-code" value="${escapeHtml(school.code || '')}" placeholder="e.g. ORHS, CBHS" />
     </div>
     <div class="form-group">
       <label>County <span class="required">*</span></label>
@@ -1328,6 +1342,7 @@ function openEditSchool(schoolId) {
     schools[idx] = {
       ...schools[idx],
       name:              name,
+      code:              document.getElementById('f-code').value.trim(),
       countyId:          countyId,
       address:           buildAddress(
                            document.getElementById('f-street').value.trim(),
