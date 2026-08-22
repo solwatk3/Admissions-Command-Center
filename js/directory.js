@@ -711,23 +711,23 @@ function renderSchoolDetail(schoolId) {
                 </div>`;
             }
 
-            // Build contacts body: always show first 2, hide the rest behind "N more" button
+            // Always show first 2 contacts. If there are more, hide them behind a "+ N more" button.
             const CONTACTS_PREVIEW = 2;
             const safeId = escapeHtml(school.id);
 
-            // First 2 contacts are always visible when expanded
+            // First 2 (or fewer) contacts are always visible - no click needed
             const visibleHtml = contacts.slice(0, CONTACTS_PREVIEW).map(function(c, i) {
               return buildContactBlock(c, i);
             }).join('');
 
-            // Remaining contacts are hidden until "Show N more" is clicked
+            // Contacts beyond the first 2 are hidden until the button is clicked
             const hiddenContacts = contacts.slice(CONTACTS_PREVIEW);
             const hiddenCount    = hiddenContacts.length;
             const hiddenHtml     = hiddenContacts.map(function(c, i) {
               return buildContactBlock(c, i + CONTACTS_PREVIEW);
             }).join('');
 
-            // Build the "N more" overflow section only if there are extra contacts
+            // Only render the overflow section if there are extra contacts
             const overflowHtml = hiddenCount > 0 ? `
               <div id="extra-contacts-${safeId}" style="display:none;">
                 ${hiddenHtml}
@@ -742,20 +742,7 @@ function renderSchoolDetail(schoolId) {
                 </button>
               </div>` : '';
 
-            return `
-              <div class="detail-field contacts-toggle-field">
-                <button
-                  class="contacts-toggle-btn"
-                  onclick="toggleContactsSection('${safeId}')">
-                  <span class="detail-label">Contacts</span>
-                  <span class="contacts-count">(${contacts.length})</span>
-                  <span id="contacts-chevron-${safeId}" class="contacts-chevron">&#9660;</span>
-                </button>
-              </div>
-              <div id="contacts-body-${safeId}" style="display:none;">
-                ${visibleHtml}
-                ${overflowHtml}
-              </div>`;
+            return `${visibleHtml}${overflowHtml}`;
           })()}
           ${school.notes ? `
           <div class="detail-field detail-field-notes">
