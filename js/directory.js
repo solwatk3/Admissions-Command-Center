@@ -641,7 +641,7 @@ function renderSchoolDetail(schoolId) {
             <span class="school-code-chip copy-value"
               data-copy="${escapeHtml(school.code)}"
               onclick="copyToClipboard(this.dataset.copy, this)"
-              title="Click to copy school code"># ${escapeHtml(school.code)}</span>` : ''}
+              title="Click to copy school code">School Code: ${escapeHtml(school.code)}</span>` : ''}
           </div>
           <div class="school-detail-actions">
             <button class="btn btn-ghost" onclick="openEditSchool('${school.id}')">&#9998; Edit School</button>
