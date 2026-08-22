@@ -732,11 +732,10 @@ function renderSchoolDetail(schoolId) {
               <div id="extra-contacts-${safeId}" style="display:none;">
                 ${hiddenHtml}
               </div>
-              <div style="padding:10px 24px;">
+              <div style="padding:8px 24px 14px;">
                 <button
                   id="extra-contacts-btn-${safeId}"
-                  class="btn-ghost"
-                  style="font-size:0.8rem;"
+                  style="background:none;border:none;padding:0;cursor:pointer;font-size:0.82rem;color:var(--accent-light);font-family:inherit;"
                   onclick="toggleExtraContacts('${safeId}', ${hiddenCount})">
                   + ${hiddenCount} more contact${hiddenCount > 1 ? 's' : ''}
                 </button>
