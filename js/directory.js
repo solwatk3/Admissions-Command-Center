@@ -711,12 +711,36 @@ function renderSchoolDetail(schoolId) {
                 </div>`;
             }
 
-            // All contacts go into a hidden body - always collapsed on open
-            const allContactsHtml = contacts.map(function(c, i) {
+            // Build contacts body: always show first 2, hide the rest behind "N more" button
+            const CONTACTS_PREVIEW = 2;
+            const safeId = escapeHtml(school.id);
+
+            // First 2 contacts are always visible when expanded
+            const visibleHtml = contacts.slice(0, CONTACTS_PREVIEW).map(function(c, i) {
               return buildContactBlock(c, i);
             }).join('');
 
-            const safeId = escapeHtml(school.id);
+            // Remaining contacts are hidden until "Show N more" is clicked
+            const hiddenContacts = contacts.slice(CONTACTS_PREVIEW);
+            const hiddenCount    = hiddenContacts.length;
+            const hiddenHtml     = hiddenContacts.map(function(c, i) {
+              return buildContactBlock(c, i + CONTACTS_PREVIEW);
+            }).join('');
+
+            // Build the "N more" overflow section only if there are extra contacts
+            const overflowHtml = hiddenCount > 0 ? `
+              <div id="extra-contacts-${safeId}" style="display:none;">
+                ${hiddenHtml}
+              </div>
+              <div style="padding:10px 24px;">
+                <button
+                  id="extra-contacts-btn-${safeId}"
+                  class="btn-ghost"
+                  style="font-size:0.8rem;"
+                  onclick="toggleExtraContacts('${safeId}', ${hiddenCount})">
+                  + ${hiddenCount} more contact${hiddenCount > 1 ? 's' : ''}
+                </button>
+              </div>` : '';
 
             return `
               <div class="detail-field contacts-toggle-field">
@@ -729,7 +753,8 @@ function renderSchoolDetail(schoolId) {
                 </button>
               </div>
               <div id="contacts-body-${safeId}" style="display:none;">
-                ${allContactsHtml}
+                ${visibleHtml}
+                ${overflowHtml}
               </div>`;
           })()}
           ${school.notes ? `

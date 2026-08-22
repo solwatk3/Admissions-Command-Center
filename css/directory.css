@@ -348,6 +348,22 @@
 /* =============================================
    SCHOOL DETAIL VIEW
 ============================================== */
+
+/* Outer row: info card + map panel side by side.
+   align-items: flex-start keeps each column at its own natural height
+   so expanding the contacts list does NOT stretch the map panel. */
+.school-detail-outer {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* Map panel sits at the top independently - does not grow with the info card */
+.school-detail-map-wrap {
+  align-self: flex-start;
+}
+
 .school-detail-card {
   background: var(--surface);
   border: 1px solid var(--border);
