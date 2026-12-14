@@ -231,7 +231,6 @@
           "title": "College Advisor, Advise TN",
           "name": "Madeline Kilpatrick",
           "emails": [
-            "madeline.kilpatrick@tn.gov",
             "madeline.kilpatrick@crockettcavs.net"
           ],
           "phone": "",
@@ -240,7 +239,8 @@
       ],
       "registrationLinks": [],
       "lat": 35.79578406585762,
-      "lng": -89.14977130281488
+      "lng": -89.14977130281488,
+      "code": ""
     },
     {
       "id": "mrogee7753ho",
@@ -275,17 +275,35 @@
           "id": "legacy",
           "title": "College Advisor, Advise TN",
           "name": "Chase Haley",
-          "email": "chase.haley@tn.gov",
-          "phone": "(731)-426-0511"
+          "emails": [
+            "chase.haley@tn.gov"
+          ],
+          "phone": "(731)-426-0511",
+          "ext": ""
         },
         {
           "id": "mrtbwr5n9kzu",
           "title": "School Counselor",
           "name": "Toni Patton",
-          "email": "pattont@gcssd.org",
-          "phone": "(731)-692-3616"
+          "emails": [
+            "pattont@gcssd.org"
+          ],
+          "phone": "(731)-692-3616",
+          "ext": ""
+        },
+        {
+          "id": "mur36ak84gzu",
+          "title": "School Counselor",
+          "name": "Neal Papich",
+          "emails": [
+            "papichn@gcssd.org"
+          ],
+          "phone": "",
+          "ext": ""
         }
-      ]
+      ],
+      "code": "",
+      "registrationLinks": []
     },
     {
       "id": "mrp4tvll4qbi",
@@ -375,7 +393,20 @@
       "address": "171 Baylor School Rd, Chattanooga, TN",
       "priority": "Tertiary",
       "notes": "",
-      "contacts": []
+      "contacts": [
+        {
+          "id": "mthb5ial3n7r",
+          "title": "Director of College Counseling",
+          "name": "Ann Katherine Taylor",
+          "emails": [
+            "ataylor@baylorschool.org"
+          ],
+          "phone": "(423)-757-2847",
+          "ext": ""
+        }
+      ],
+      "code": "",
+      "registrationLinks": []
     },
     {
       "id": "mrpvovo8gady",
@@ -490,10 +521,41 @@
       "name": "Notre Dame High School",
       "address": "2701 Vermont Ave Chattanooga, TN 37404, TN",
       "priority": "Secondary",
-      "contact": "",
-      "contactEmail": "",
-      "contactPhone": "",
-      "notes": ""
+      "notes": "",
+      "code": "",
+      "contacts": [
+        {
+          "id": "mtvr4xjd8psd",
+          "title": "College Advisor & AP Coordinator",
+          "name": "Jennifer Parris",
+          "emails": [
+            "parrisj@myndhs365.com"
+          ],
+          "phone": "",
+          "ext": "1200"
+        },
+        {
+          "id": "mtvr6loxrm0i",
+          "title": "Director of Guidance, School Counselor (students last names M-Z)",
+          "name": "Shawnté Bacher",
+          "emails": [
+            "bachers@myndhs365.com"
+          ],
+          "phone": "",
+          "ext": ""
+        },
+        {
+          "id": "mtvrcqgidcwx",
+          "title": "School Counselor, (students last names A-L)",
+          "name": "Martha Wicks",
+          "emails": [
+            "wicksm@myndhs365.com"
+          ],
+          "phone": "",
+          "ext": "2017"
+        }
+      ],
+      "registrationLinks": []
     },
     {
       "id": "mrpvreae7140",
@@ -532,18 +594,23 @@
       "id": "mrtd4dp3b5az",
       "countyId": "c3",
       "name": "Clarksville Academy",
-      "address": "710 N 2nd St, Clarksville, TN 37040, TN",
+      "address": "710 N 2nd St, Clarksville, TN",
       "priority": "Primary",
       "contacts": [
         {
           "id": "mrtd3m9k8j1v",
-          "title": "School Counselor",
+          "title": "School Counselor (7th-12th)",
           "name": "Sarah Perry",
-          "email": "sperry@clarksvilleacademy.com",
-          "phone": ""
+          "emails": [
+            "sperry@clarksvilleacademy.com"
+          ],
+          "phone": "(931)-647-6311",
+          "ext": "201"
         }
       ],
-      "notes": ""
+      "notes": "",
+      "code": "",
+      "registrationLinks": []
     },
     {
       "id": "mrtd4n870kg0",
@@ -908,9 +975,21 @@
           ],
           "phone": "(931)-278-9092",
           "ext": ""
+        },
+        {
+          "id": "mxj2j67va1lm",
+          "title": "Guidance Counselor",
+          "name": "Andrea Laws",
+          "emails": [
+            "andrea.laws@cmcss.net"
+          ],
+          "phone": "(931)-648-5675",
+          "ext": ""
         }
       ],
-      "notes": ""
+      "notes": "",
+      "code": "",
+      "registrationLinks": []
     },
     {
       "id": "mrtftyo361m2",
@@ -1336,10 +1415,23 @@
       "id": "mrtqsbwsfwgp",
       "countyId": "mrtptmn87jy5",
       "name": "West Greene HS",
-      "address": "275 W Greene Dr, Mosheim, TN 37818, TN",
+      "address": "275 W Greene Dr, Mosheim, TN",
       "priority": "Tertiary",
-      "contacts": [],
-      "notes": ""
+      "contacts": [
+        {
+          "id": "mu4m429l0ty8",
+          "title": "NiswongerCARE College and Career Advisor",
+          "name": "Chloe Miller",
+          "emails": [
+            "cmiller@niswongerfoundation.org"
+          ],
+          "phone": "",
+          "ext": ""
+        }
+      ],
+      "notes": "",
+      "code": "",
+      "registrationLinks": []
     },
     {
       "id": "mruugye4y5do",
@@ -1451,10 +1543,23 @@
       "id": "mruv00ww11s0",
       "countyId": "mrpvndctmimt",
       "name": "Ivy Academy",
-      "address": "8520 Dayton Pike, Soddy-Daisy, TN 37379, TN",
+      "address": "8520 Dayton Pike, Soddy-Daisy, TN",
       "priority": "Tertiary",
-      "contacts": [],
-      "notes": ""
+      "contacts": [
+        {
+          "id": "mur1wlfkhf5a",
+          "title": "College & Career Counselor",
+          "name": "Katie Hillis",
+          "emails": [
+            "khillis@ivyacademychattanooga.com"
+          ],
+          "phone": "",
+          "ext": ""
+        }
+      ],
+      "notes": "",
+      "code": "",
+      "registrationLinks": []
     },
     {
       "id": "mruv0qe3lfce",
@@ -1469,10 +1574,23 @@
       "id": "mruv1jwminkg",
       "countyId": "mrpvndctmimt",
       "name": "McCallie School",
-      "address": "500 Dodds Ave, Chattanooga, TN 37404, TN",
+      "address": "500 Dodds Ave, Chattanooga, TN",
       "priority": "Tertiary",
-      "contacts": [],
-      "notes": ""
+      "contacts": [
+        {
+          "id": "mthb4emplxpj",
+          "title": "Director of College Counseling, McCallie School",
+          "name": "Abbie Roberts",
+          "emails": [
+            "aroberts@mccallie.org"
+          ],
+          "phone": "(423)-493-5435",
+          "ext": ""
+        }
+      ],
+      "notes": "",
+      "code": "",
+      "registrationLinks": []
     },
     {
       "id": "mruv2avzgjvd",
