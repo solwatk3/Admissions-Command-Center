@@ -807,7 +807,7 @@ function initHoverSidebar() {
 // GLOBAL SEARCH
 // Searches schools, visits, and colleagues in one box.
 // Toggled by the magnifier button in the top bar,
-// or by pressing Ctrl+K anywhere in the app.
+// or by pressing Cmd+K (Ctrl+K on Windows) anywhere in the app.
 // =============================================
 
 // Open the global search panel and focus the input
@@ -883,15 +883,13 @@ function runGlobalSearch(q) {
   // Each matching contact becomes its own result row showing the contact's
   // name, title, and which school they belong to.
   // Clicking opens that school's detail page where the contact info lives.
+  // Every word typed must match the contact or their school, so "smith central" works.
   var contactHits = [];
+  var words = query.split(/\s+/);
   schools.forEach(function(s) {
     getSchoolContacts(s).forEach(function(c) {
-      if (
-        (c.name  || '').toLowerCase().includes(query) ||
-        (c.email || '').toLowerCase().includes(query) ||
-        (c.phone || '').toLowerCase().includes(query) ||
-        (c.title || '').toLowerCase().includes(query)
-      ) {
+      var text = [c.name, c.title, c.phone, s.name].concat(c.emails || []).join(' ').toLowerCase();
+      if (words.every(function(w) { return text.includes(w); })) {
         contactHits.push({ contact: c, school: s });
       }
     });
@@ -1010,7 +1008,8 @@ function runGlobalSearch(q) {
       var s = item.school;
       // Show the most useful piece of contact info as the subtitle line
       var detail = c.title ? escapeHtml(c.title) : '';
-      if (c.email) detail += (detail ? ' - ' : '') + escapeHtml(c.email);
+      var firstEmail = (c.emails || [])[0];
+      if (firstEmail) detail += (detail ? ' - ' : '') + escapeHtml(firstEmail);
       return `
         <div class="gs-result" onclick="closeGlobalSearch(); navigateTo('directory'); openSchoolDetail('${s.id}')">
           <span class="gs-result-icon">&#128101;</span>
@@ -2017,10 +2016,10 @@ function init() {
   // Check for tap-to-restore link (opened from a backup email on mobile)
   checkRestoreParam();
 
-  // Ctrl+K opens global search from anywhere.
+  // Cmd+K (Mac) or Ctrl+K (Windows) opens global search from anywhere.
   // toLowerCase makes it work even when Caps Lock is on.
   document.addEventListener('keydown', function(e) {
-    if (e.ctrlKey && e.key.toLowerCase() === 'k') {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       openGlobalSearch();
     }

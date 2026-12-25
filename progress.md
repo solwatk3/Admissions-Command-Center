@@ -44,6 +44,10 @@
 - [x] Boss Report tested: all presets correct, real data populates, no console errors (2026-08-22)
 - [x] Contacts collapsible toggle on school detail page - "Contacts (N) ▼" header, always collapsed on open (2026-08-22)
 - [x] Contacts display fix - first 2 contacts always visible, "+ N more contacts" text link for extras, map panel no longer stretches when contacts expand (2026-08-22)
+- [x] Search shortcut - Cmd+K now works on a Mac, Ctrl+K still works on Windows (2026-12-24)
+- [x] Save shortcut in pop-ups - Cmd+Enter now works on a Mac, Ctrl+Enter still works on Windows, never presses a red or hidden button, shown as hover text on Save (2026-12-24)
+- [x] Delete button in the colleague and county hover pop-ups - now matches the Edit button's shape, no more text spilling out of a circle (2026-12-24)
+- [x] Global search finds counselors by school name, mixed words, and any email - search box text now mentions counselors (2026-12-24)
 
 ---
 

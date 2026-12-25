@@ -1065,7 +1065,7 @@ function openModal(title, bodyHtml, onSave) {
       </div>
       <div class="modal-footer">
         <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
-        <button class="btn btn-accent" id="modal-save-btn">Save</button>
+        <button class="btn btn-accent" id="modal-save-btn" title="Cmd+Enter or Ctrl+Enter">Save</button>
       </div>
     </div>
   `;
@@ -1080,8 +1080,15 @@ function openModal(title, bodyHtml, onSave) {
     saveBtn.style.display = 'none';
   }
 
+  // Cmd + Enter (Mac) or Ctrl + Enter (Windows) presses the pop-up's main button.
   modal._ctrlEnterHandler = function(e) {
-    if (e.key === 'Enter' && e.ctrlKey && onSave) { e.preventDefault(); onSave(); }
+    if (e.key !== 'Enter' || !(e.metaKey || e.ctrlKey)) return;
+    // Stop the browser from pressing whatever button is selected, like a red Delete.
+    e.preventDefault();
+    // Only save if the main button is showing and is not red.
+    const isShowing = saveBtn.offsetParent !== null;
+    const isRed = saveBtn.classList.contains('btn-danger');
+    if (onSave && isShowing && !isRed) onSave();
   };
   document.addEventListener('keydown', modal._ctrlEnterHandler);
 

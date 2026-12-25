@@ -256,6 +256,13 @@
   gap: 4px;
 }
 
+/* Delete has a word in it, so let it grow instead of using the small round shape */
+.county-popup-actions .btn-icon-danger {
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+}
+
 /* =============================================
    SCHOOLS LIST VIEW (inside a county)
 ============================================== */

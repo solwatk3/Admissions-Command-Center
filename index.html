@@ -30,7 +30,7 @@
     <div class="top-bar-right">
       <span id="page-title" class="page-title">Dashboard</span>
       <!-- Global search toggle button -->
-      <button class="global-search-btn" onclick="toggleGlobalSearch()" title="Search everything (Ctrl+K)" aria-label="Global search">&#128269;</button>
+      <button class="global-search-btn" onclick="toggleGlobalSearch()" title="Search everything (Cmd+K or Ctrl+K)" aria-label="Global search">&#128269;</button>
     </div>
   </header>
 
@@ -41,7 +41,7 @@
         type="text"
         id="global-search-input"
         class="global-search-input"
-        placeholder="Search schools, visits, colleagues..."
+        placeholder="Search schools, counselors, visits..."
         oninput="runGlobalSearch(this.value)"
         onkeydown="if(event.key==='Escape') closeGlobalSearch()"
         autocomplete="off"

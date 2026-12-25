@@ -1,7 +1,7 @@
 # ACC - Admissions Command Center
 ## Project Memory
 
-Last updated: 2026-08-09
+Last updated: 2026-12-24
 
 ---
 
@@ -149,8 +149,9 @@ Three tabs: A-Z Counties (default), Map, By Region
 
 ### Global Search (top bar)
 - Magnifier button in top bar opens a slide-down search panel
-- Keyboard shortcut: Ctrl+K
-- Searches schools, visits, and colleagues simultaneously
+- Keyboard shortcut: Cmd+K (Ctrl+K on Windows)
+- Searches schools, school contacts (counselors), counties, visits, colleagues, events, and routes at once
+- School contacts match on name, title, phone, any email, or school name. Typing a school also lists its counselors, and words can be mixed ("smith central")
 - Clickable results navigate directly to the item
 - Press Escape or X to close
 
@@ -200,6 +201,7 @@ makeId()  // timestamp + random string
 ```js
 openModal(title, bodyHtml, onSave)
 // onSave: null hides the Save button (view-only modal)
+// Cmd+Enter (Ctrl+Enter on Windows) presses Save, never a red or hidden button
 closeModal()
 ```
 

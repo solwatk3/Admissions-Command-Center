@@ -1,10 +1,21 @@
 # ACC Session Handoff
-**Date:** 2026-08-22
-**Status:** Contacts display polished and pushed. Ready for next session.
+**Date:** 2026-12-24
+**Status:** Mac shortcuts, Delete button fix, and counselor search added and tested with made-up data. Goes live after Sol pushes.
 
 ---
 
-## What Was Done This Session
+## Latest Session (2026-12-24)
+
+- Search opens with Cmd+K on a Mac or Ctrl+K on Windows (`js/app.js`, hover text in `index.html`)
+- Pop-ups save with Cmd+Enter on a Mac or Ctrl+Enter on Windows (`openModal` in `js/directory.js`)
+- The save shortcut never presses a red or hidden button. This also stops it from restarting Triage partway through.
+- Archive Season still accepts the save shortcut, because its button is purple. Sol left this as is.
+- Delete button in the colleague and county hover pop-ups fixed (`css/rolodex.css`, `css/directory.css`)
+- Search now finds counselors by school name, mixed words, and any email (`runGlobalSearch` in `js/app.js`). The School Directory page's own search box still finds only counties and schools.
+
+---
+
+## Earlier Session (2026-08-22)
 
 ### 1. End-to-End Testing (Aug 12 features)
 Ran automated browser tests on all four Aug 12 features:
